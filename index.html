@@ -1,17 +1,70 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <title>Page d'accueil</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <h1>Bienvenue</h1>
-        <p>Bienvenue sur ma page HTML !</p>
-        <h2>À propos de moi</h2>
-        <p>Bonjour ! Je m'appelle Sara. Ce site est mon premier projet publié avec GitHub. Je vais vous raconter un peu sur mon parcours et mes intérêts personnels :</p>
-        <section class="infos">
-            <p>« J'ai un bachelor en communication multilingue et une maîtrise en traduction juridique et institutionnelle de l'Université de Genève. C'est là que j'ai découvert mon intérêt pour les technologies de l'information et de la communication, ce qui m'a amenée à faire la MATECH. J'ai aussi effectué plusieurs stages, notamment à la Commission européenne et chez RWS Group. »</p>
+<head>
+    <meta charset="UTF-8">
+    <title>Sara - Page personnelle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Sara Vargas</h1>
+        <p>Traductrice et interprète de conférence</p>
+    </header>
+
+    <nav>
+        <a href="#" onclick="afficher('bienvenue')">Bienvenue</a>
+        <a href="#" onclick="afficher('experience')">Expérience</a>
+        <a href="#" onclick="afficher('education')">Éducation</a>
+    </nav>
+
+    <main>
+
+        <section id="bienvenue" class="contenu">
+            <h2>Bienvenue</h2>
+            <p>
+                Bonjour ! Je m'appelle Sara. Ce site est mon premier
+                projet publié avec GitHub. Je vais vous raconter un peu
+                sur mon parcours et mes intérêts personnels.
+            </p>
         </section>
-    </body>
+
+        <section id="experience" class="contenu" style="display:none;">
+            <h2>Expérience</h2>
+            <p>
+                J'ai effectué plusieurs stages, notamment à la
+                Commission européenne et chez RWS Group.
+            </p>
+        </section>
+
+        <section id="education" class="contenu" style="display:none;">
+            <h2>Éducation</h2>
+            <p>
+                J'ai un bachelor en communication multilingue et une
+                maîtrise en traduction juridique et institutionnelle
+                de l'Université de Genève.
+            </p>
+            <p>
+                C'est là que j'ai découvert mon intérêt pour les
+                technologies de l'information et de la communication,
+                ce qui m'a amenée à faire la MATECH.
+            </p>
+        </section>
+
+    </main>
+
+    <script>
+        function afficher(section) {
+            let contenus = document.querySelectorAll('.contenu');
+
+            contenus.forEach(function(element) {
+                element.style.display = 'none';
+            });
+
+            document.getElementById(section).style.display = 'block';
+        }
+    </script>
+
+</body>
 </html>
